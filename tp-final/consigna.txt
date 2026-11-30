@@ -1,0 +1,169 @@
+TP FINAL — Desarrollo de un Ecommerce MERN
+
+1. Objetivo del proyecto
+Desarrollar una aplicación web de comercio electrónico que permita 
+a los usuarios explorar productos, registrarse, iniciar sesión 
+y realizar compras mediante un carrito.
+
+Además, deberá existir un panel de administración desde el cual
+ se puedan gestionar los productos disponibles en la tienda.
+
+El proyecto deberá contar con frontend, backend y base de datos, conectados entre sí.
+
+2. Tecnologías obligatorias
+Tecnología	                Utilización
+HTML5	                    Estructura de la aplicación
+CSS3 / Sass / Bootstrap	    Estilos y diseño responsive
+JavaScript	                Lógica de programación
+React	                    Desarrollo del frontend
+React Router	            Navegación
+Context API o Redux	        Estado global
+Node.js	                    Entorno del backend
+Express.js	                Creación de la API
+MongoDB	                    Base de datos
+Mongoose	                Modelado y validación
+Git y GitHub	            Control de versiones
+
+3. Funcionalidades obligatorias
+
+A. Catálogo de productos
+La tienda deberá contar con un catálogo de productos que permita:
+1. Visualizar todos los productos disponibles.
+2. Mostrar información de cada producto:
+   - Nombre.
+   - Descripción.
+   - Precio.
+   - Imagen.
+   - Categoría.
+   - Stock disponible.
+3. Ingresar al detalle de un producto.
+4. Filtrar productos por categoría.
+5. Buscar productos por nombre.
+Condición: Los productos deberán obtenerse desde la API propia, no estar escritos directamente en el código de React.
+
+B. Registro e inicio de sesión
+Los usuarios deberán poder:
+1. Crear una cuenta.
+2. Iniciar sesión.
+3. Cerrar sesión.
+4. Mantener su sesión al actualizar la página.
+5. Acceder a las funcionalidades correspondientes a su rol.
+Cada usuario deberá tener:
+- Nombre.
+- Email.
+- Contraseña.
+- Rol (user o admin).
+Condición: Las contraseñas no pueden almacenarse como texto plano. Se deberá utilizar bcrypt para encriptarlas.
+
+Las rutas protegidas deberán validar que el usuario tenga autorización para acceder.
+
+C. Carrito de compras
+
+El usuario deberá poder:
+1. Agregar productos al carrito.
+2. Visualizar los productos agregados.
+3. Modificar las cantidades.
+4. Eliminar productos.
+5. Visualizar el subtotal de cada producto.
+6. Calcular el total de la compra.
+7. Vaciar el carrito.
+
+Reglas de negocio:
+- No se puede agregar una cantidad superior al stock disponible.
+- No se pueden agregar cantidades menores a 1.
+- Si se agrega un producto que ya está en el carrito, se deberá actualizar su cantidad en lugar de duplicarlo.
+El carrito deberá mantenerse al actualizar la página.
+
+D. Finalización de compra
+El usuario deberá poder confirmar su compra.
+
+Al finalizar:
+1. Se deberán registrar los productos comprados.
+2. Se deberá almacenar el total de la compra.
+3. Se deberá registrar la fecha.
+4. Se deberá asociar la compra al usuario correspondiente.
+5. Se deberá actualizar el stock de los productos.
+6. Se deberá vaciar el carrito.
+No es necesario integrar una pasarela de pago real. La compra será simulada.
+
+E. Panel de administración
+
+El administrador deberá contar con una sección privada para gestionar los productos.
+
+Funcionalidades:
+1. Listar todos los productos.
+2. Crear productos nuevos.
+3. Editar productos existentes.
+4. Eliminar productos.
+5. Modificar el stock.
+6. Visualizar información básica de los productos.
+Importante: Solamente los usuarios con rol admin podrán acceder a esta sección.
+
+El CRUD deberá realizarse contra la API y persistirse en MongoDB.
+
+F. Historial de compras
+Cada usuario deberá poder consultar sus compras anteriores.
+
+Se deberá mostrar:
+- Número o identificador de compra.
+- Fecha.
+- Productos comprados.
+- Cantidades.
+- Total de la compra.
+Un usuario solamente podrá consultar su propio historial.
+
+4. Estructura sugerida de la base de datos
+No es necesario que utilicen exactamente esta estructura, pero deberán contar como mínimo con estas tres colecciones:
+
+Users
+Campo	Tipo
+name	String
+email	String
+password	String
+role	String
+
+Products
+Campo	Tipo
+name	String
+description	String
+price	Number
+image	String
+category	String
+stock	Number
+
+Orders
+Campo	Tipo
+user	ObjectId
+products	Array
+total	Number
+date	Date
+
+Pueden agregar otros campos si consideran que son necesarios.
+
+5. Organización de las pantallas
+
+La aplicación deberá contar como mínimo con las siguientes vistas:
+Pantalla	                    Acceso
+Inicio / Catálogo	            Público
+Detalle de producto	            Público
+Registro	                    Público
+Login	                        Público
+Carrito	                        Usuario
+Finalizar compra	            Usuario
+Historial de compras	        Usuario
+Administración de productos	    Admin
+Crear / Editar producto	        Admin
+
+6. Requisitos de diseño
+El proyecto deberá cumplir con las siguientes condiciones:
+- Diseño visual coherente con la temática elegida.
+- Interfaz responsive para computadoras y celulares.
+- Navegación clara entre las distintas secciones.
+- Formularios con validaciones.
+- Mensajes de error y confirmación.
+- Indicadores de carga cuando se realicen peticiones a la API.
+- Diseño consistente en botones, formularios y tarjetas.
+
+No se evaluará solamente que las funcionalidades funcionen: también se tendrá en cuenta la presentación visual.
+
+FECHA FINAL DE ENTREGA: 01/02/2027 23:59 SIN EXCEPCION
